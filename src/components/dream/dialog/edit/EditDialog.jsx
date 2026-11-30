@@ -4,18 +4,30 @@ import { API_BASE_URL } from "../../../../config";
 const EditDailog = (prop) => {
 
     const [result, setResult] = useState("");
-    const [prevSrc, setPrevSrc] = useState("http://localhost:3001/images/" + prop.main_image);
+    const [prevSrc, setPrevSrc] = useState('${API_BASE_URL}/images/' + prop.main_image);
 
-    const uploadImage = (event) => {
-        setPrevSrc(URL.createObjectURL(event.target.files[0]));
+    const uploadImage = (e) => {
+        setPrevSrc(URL.createObjectURL(e.target.files[0]));
     };
 
-    const onSubmit = async (event) => {
-        event.preventDefault();
-        setResult("... changing");
+    const onSubmit = async (e) => {
+        e.preventDefault();
+        setResult("... changing dream");
 
+        const formData = new FormData(e.target);
 
+        const response = await fetch(`${API_BASE_URL}/dreams/${prop.id}`, {
+            method: "PUT",
+            body: formData,
+        });
 
+        if (response.status === 200) {
+            setResult("Dream changed successfully!");
+            prop.closeDialog();
+            prop.updateDream(await response.json());
+        } else {
+            setResult("Error changing dream.");
+        }
     };
 
     return (
