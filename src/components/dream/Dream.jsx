@@ -35,8 +35,8 @@ const Dream = (prop) => {
         <>
             {showDream && (
                 <section className="dream" onClick={showDetails}>
-                    <h4>{house.title}</h4>
-                    <h5>{house.type}</h5>
+                    <h4>{dream.title}</h4>
+                    <h5>{dream.type}</h5>
                     {iframeSrc ? (
                         <iframe
                             src={iframeSrc}
@@ -57,7 +57,7 @@ const Dream = (prop) => {
                     description={prop.description}
                     img_name={imageSrc}
                     iframeSrc={iframeSrc}
-                    updateHouse={updateDream}
+                    updateDream={updateDream}
                     hideDream={hideDream}
                     onClose={hideDetails}
                 />}

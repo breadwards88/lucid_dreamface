@@ -6,7 +6,7 @@ const DeleteDialog = (prop) => {
 
     const deleteDream = async() => {
         setResult("Attempting Deletion...");
-        const responst = await fetch(`${API_BASE_URL}/api/dreams/${prop._id}`, {
+        const response = await fetch(`${API_BASE_URL}/api/dreams/${prop._id}`, {
             method: "DELETE"
         });
 
