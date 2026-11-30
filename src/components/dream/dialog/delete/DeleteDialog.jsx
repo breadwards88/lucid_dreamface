@@ -19,7 +19,7 @@ const DeleteDialog = (prop) => {
 
     return (
         <>
-            <h3>Are you sure you want to delete the {prop.title}?</h3>
+            <h3>Are you sure you want to delete the ({prop.title}) dream?</h3>
             <section id="delete-buttons">
                 <button onClick={prop.closeDialog}>No</button>
                 <button onClick={deleteDream}>Yes</button>
