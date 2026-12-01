@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import { API_BASE_URL } from "../../../../config";
+import './DeleteDialog.css';
 
 const DeleteDialog = (prop) => {
     const [result, setResult] = useState("");
@@ -21,8 +22,8 @@ const DeleteDialog = (prop) => {
         <>
             <h3>Are you sure you want to delete the ({prop.title}) dream?</h3>
             <section id="delete-buttons">
-                <button onClick={prop.closeDialog}>No</button>
-                <button onClick={deleteDream}>Yes</button>
+                <button className="delete-btny" onClick={deleteDream}>Yes</button>
+                <button className="delete-btnn" onClick={prop.closeDialog}>No</button>
             </section>
             <p id="status-message">{result}</p>
         </>

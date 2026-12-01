@@ -1,0 +1,20 @@
+.edit-headers {
+    display: block;
+    padding: 10px 0;
+}
+.dream-type-section {
+    padding-bottom:10px;
+}
+.date-picker {
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+.formbtn, #edit-property-form input[type="file"]::file-selector-button {
+    display: inline-block;
+    padding: 6px 12px;
+    cursor: pointer;
+    background-color: var(--text-color);
+    color: var(--white);
+    border-radius: 20%;
+    border: none;
+}

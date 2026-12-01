@@ -1,0 +1,10 @@
+#edit-links {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    margin: 15px;
+}
+.linksd {
+    text-decoration: none;
+    color: var(--text-color);
+}

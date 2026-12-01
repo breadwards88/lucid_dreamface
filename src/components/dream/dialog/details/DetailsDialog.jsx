@@ -4,10 +4,10 @@ const DetailsDialog = (prop) => {
 
     return (
         <>
-            <h2>{prop.title}</h2>
+            <h3>{prop.title}</h3>
             <section id="edit-links">
-                <a href="edit-link" onClick={prop.showEdit}>Edit Dream &#9998;</a>
-                <a href="delete-link" onClick={prop.showDelete}>Delete Dream&#x2715;</a>
+                <a className="linksd" href="edit-link" onClick={prop.showEdit}>Edit Dream &#9998;</a>
+                <a className="linksd" href="delete-link" onClick={prop.showDelete}>Delete Dream &#x2715;</a>
             </section>
             {prop.img_name && <img src={prop.img_name} alt={prop.title || "Dream"} />}
             <h4>Title:</h4>

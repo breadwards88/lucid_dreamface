@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';
 import { API_BASE_URL } from "../../../../config";
+import './EditDialog.css';
 
 const EditDailog = (prop) => {
 
@@ -52,17 +53,18 @@ const EditDailog = (prop) => {
 
     return (
         <form id="edit-property-form" onSubmit={onSubmit}>
+            <h3>Dream Editor</h3>
             <p>
-                <label htmlFor="title">Dream Name:</label>
+                <label htmlFor="title" className="edit-headers">Dream Name:</label>
                 <input type="text" id="title" name="title" defaultValue={prop.title} required />
             </p>
             <p>
-                <label htmlFor="description">Description:</label>
+                <label htmlFor="description" className="edit-headers">Description:</label>
                 <input type="text" id="title" name="description" defaultValue={prop.description} required />
             </p>
             <p className="dream-type-select">
-                        <label for="title">Select a Dream Type:</label>
-                        <Select
+                        <label for="title" className="edit-headers">Select a Dream Type:</label>
+                        <Select className="dream-type-section"
                             inputId="dream-type"
                             value={selectedDreamType}
                             onChange={setSelectedDreamType}
@@ -99,7 +101,7 @@ const EditDailog = (prop) => {
                 </p>
             </section>
             <p>
-                <button type="submit">Submit</button>
+                <button className = "formbtn" type="submit">Submit</button>
             </p>
             <p id="status-message">{result}</p>
         </form>
