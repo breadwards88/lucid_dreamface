@@ -22,7 +22,7 @@ const DreamDialog = (prop) => {
         <div id="dream-dialog" className="w3-modal">
             <div className="w3-modal-content">
                 <div className="w3-container">
-                    <span id="dialog-close" className="w3-button w3.display-topright" onClick={prop.onClose}>
+                    <span id="dialog-close" className="w3-button w3.display-topright" onClick={prop.closeDialog}>
                         &times;
                     </span>
                 </div>
@@ -34,7 +34,7 @@ const DreamDialog = (prop) => {
                             description={prop.description}
                             iframeSrc={prop.iframeSrc}
                             img_name={prop.img_name}
-                            id={prop.id}
+                            _id={prop._id}
                             showEdit={showEditDialog}
                             showDelete={showDeleteDialog}
                         />
@@ -45,14 +45,16 @@ const DreamDialog = (prop) => {
                             description={prop.description}
                             iframeSrc={prop.iframeSrc}
                             img_name={prop.img_name}
-                            id={prop.id}
-                            onClose={() => setShowDialog("details")}
+                            _id={prop._id}
+                            updateDream={prop.updateDream}
+                            closeDialog={prop.closeDialog}
                         />
                     ) : (
                         <DeleteDialog
                             title={prop.title}
-                            id={prop.id}
-                            onClose={() => setShowDialog("details")}
+                            _id={prop._id}
+                            hideDream={prop.hideDream}
+                            closeDialog={prop.closeDialog}
                         />
                     )}
                 </div>

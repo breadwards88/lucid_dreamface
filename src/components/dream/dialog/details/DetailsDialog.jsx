@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../../../../config";
+import "./DetailsDialog.css";
 
 const DetailsDialog = (prop) => {
 
@@ -6,13 +6,16 @@ const DetailsDialog = (prop) => {
         <>
             <h2>{prop.title}</h2>
             <section id="edit-links">
-                <a href="edit-link" onClick={prop.showEdit}>&#9998;</a>
-                <a href="delete-link" onClick={prop.showDelete}>&#x2715;</a>
+                <a href="edit-link" onClick={prop.showEdit}>Edit Dream &#9998;</a>
+                <a href="delete-link" onClick={prop.showDelete}>Delete Dream&#x2715;</a>
             </section>
-            <img src={`${API_BASE_URL}/images/${prop.main_image}`} />
-            <p>{prop.title} Dream</p>
-            <p>{prop.type} Type</p>
-            <p>{prop.description} Description</p>
+            {prop.img_name && <img src={prop.img_name} alt={prop.title || "Dream"} />}
+            <h4>Title:</h4>
+            <p>{prop.title}</p>
+            <h4>Type:</h4>
+            <p>{prop.type}</p>
+            <h4>Description:</h4>
+            <p>{prop.description}</p>
         </>
     );
 };

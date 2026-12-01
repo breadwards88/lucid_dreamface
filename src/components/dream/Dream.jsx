@@ -9,7 +9,7 @@ const Dream = (prop) => {
     const [showDialog, setShowDialog] = useState(false);
 
 
-    const imageName = prop.img_name ?? prop.src;
+    const imageName = dream.img_name ?? dream.src ?? prop.img_name ?? prop.src;
     const isMap = imageName?.includes("google.com/maps/embed");
     const imageSrc = imageName
         ? imageName.startsWith("http")
@@ -22,7 +22,7 @@ const Dream = (prop) => {
         setShowDialog(true);
     };
     const hideDetails = (e) => {
-        e.stopPropagation();
+        e?.stopPropagation();
         setShowDialog(false);
     };
     const updateDream = (dream) => {
@@ -59,7 +59,7 @@ const Dream = (prop) => {
                     iframeSrc={iframeSrc}
                     updateDream={updateDream}
                     hideDream={hideDream}
-                    onClose={hideDetails}
+                    closeDialog={hideDetails}
                 />}
         </>
     )

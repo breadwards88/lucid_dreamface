@@ -28,7 +28,7 @@ const Dreamlisting = () => {
                     {pending && <p>Loading...</p>}
                     {dreams.map((dream) => (
                         <Dream
-                        id={dream._id}
+                        _id={dream._id}
                         title={dream.title}
                         type={dream.type}
                         img_name={dream.img_name}

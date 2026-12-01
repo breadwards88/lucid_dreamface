@@ -1,10 +1,24 @@
 import React, { useState } from "react";
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
+import Select from 'react-select';
 import { API_BASE_URL } from "../../../../config";
 
 const EditDailog = (prop) => {
 
     const [result, setResult] = useState("");
-    const [prevSrc, setPrevSrc] = useState('${API_BASE_URL}/images/' + prop.main_image);
+    const [prevSrc, setPrevSrc] = useState(prop.img_name || "");
+
+    const dreamOptions = [
+        { value: 'Short-term', label: 'Short-term' },
+        { value: 'Long-term', label: 'Long-term' },
+        { value: 'Destination', label: 'Destination' },
+        { value: 'Time Sensitive', label: 'Time Sensitive' }
+    ];
+    const [selectedDreamType, setSelectedDreamType] = useState(
+        () => dreamOptions.find(option => option.value === prop.type) || null
+    );
+    const [endDate, setEndDate] = useState(new Date());
 
     const uploadImage = (e) => {
         setPrevSrc(URL.createObjectURL(e.target.files[0]));
@@ -14,9 +28,15 @@ const EditDailog = (prop) => {
         e.preventDefault();
         setResult("... changing dream");
 
-        const formData = new FormData(e.target);
+        const formData = new FormData(e.currentTarget);
 
-        const response = await fetch(`${API_BASE_URL}/dreams/${prop.id}`, {
+        if(!selectedDreamType) {
+            setResult("Please select a dream type.");
+            return;
+        }
+        formData.set("type", selectedDreamType.value);
+
+        const response = await fetch(`${API_BASE_URL}/api/dreams/${prop._id}`, {
             method: "PUT",
             body: formData,
         });
@@ -40,23 +60,42 @@ const EditDailog = (prop) => {
                 <label htmlFor="description">Description:</label>
                 <input type="text" id="title" name="description" defaultValue={prop.description} required />
             </p>
-            <p>
-                <label htmlFor="type">Dream Type:</label>
-                <input type="select" id="type" name="type" defaultValue={prop.type} required />
-            </p>
+            <p className="dream-type-select">
+                        <label for="title">Select a Dream Type:</label>
+                        <Select
+                            inputId="dream-type"
+                            value={selectedDreamType}
+                            onChange={setSelectedDreamType}
+                            options={dreamOptions}
+                            isSearchable={true}
+                        />
+
+                        {selectedDreamType?.value === "Time Sensitive" && (
+                            <div>
+                                <label htmlFor="end-date">Select an End Date:</label>
+                                <DatePicker className="date-picker"
+                                    selected={endDate}
+                                    onChange={(date) => setEndDate(date)}
+                                    dateFormat="MM/dd/yyyy"
+                                    name="endDate"
+                                />
+                            </div>
+
+                        )}
+                    </p>
 
             <section>
                 <div>
                     <p id="img-prev-section">
-                        {prevSrc != "" ?
-                            (<img id="img-prev" src={prevSrc}></img>) :
+                        {prevSrc !== "" ?
+                            (<img id="img-prev" src={prevSrc} alt="Dream preview" />) :
                             ("")
                         }
                     </p>
                 </div>
                 <p id="img-upload">
-                    <label htmlFor="img">Upload Image:</label>
-                    <input type="file" id="img" name="img" accept="image/*" onChange={uploadImage} />
+                    <label htmlFor="img_name">Upload Image:</label>
+                    <input type="file" id="img_name" name="img_name" accept="image/*" onChange={uploadImage} />
                 </p>
             </section>
             <p>
