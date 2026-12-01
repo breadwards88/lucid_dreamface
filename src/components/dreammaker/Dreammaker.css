@@ -22,6 +22,9 @@
     border-radius: 20%;
     border: none;
 }
+.dmaker-header {
+    margin-bottom: 5px;
+}
 .dream-name {
     display: flex;
     flex-direction: column;

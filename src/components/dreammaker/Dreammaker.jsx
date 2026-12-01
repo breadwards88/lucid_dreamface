@@ -57,15 +57,15 @@ export default function ContactForm() {
             <div className="form-div">
                 <form onSubmit={onSubmit} className="slot3">
                     <p className="dream-name">
-                        <label for="dream-title">Dream Name: </label>
+                        <label for="dream-title" className="dmaker-header">Dream Name: </label>
                         <input type="text" name="title" required minLength="4" />
                     </p>
                     <p className="dream-description">
-                        <label htmlFor="description">Description of Dream:</label>
+                        <label htmlFor="description" className="dmaker-header">Description of Dream:</label>
                         <textarea id="description" name="description" required minLength="10" />
                     </p>
                     <p className="dream-type-select">
-                        <label for="title">Select a Dream Type:</label>
+                        <label for="title" className="dmaker-header">Select a Dream Type:</label>
                         <Select
                             inputId="dream-type"
                             value={selectedDreamType}
@@ -76,7 +76,7 @@ export default function ContactForm() {
 
                         {selectedDreamType?.value === "Time Sensitive" && (
                             <div>
-                                <label htmlFor="end-date">Select an End Date:</label>
+                                <label htmlFor="end-date" className="dmaker-header">Select an End Date:</label>
                                 <DatePicker className="date-picker"
                                     selected={endDate}
                                     onChange={(date) => setEndDate(date)}
