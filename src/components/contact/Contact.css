@@ -49,7 +49,9 @@ textarea{
 
 /* Responsive Design */
 @media (max-width: 1200px) {
-    .form-div {
+    #section3 .form-div {
         width: 90%;
+        margin-left: auto;
+        margin-right: auto;
     }
 }
