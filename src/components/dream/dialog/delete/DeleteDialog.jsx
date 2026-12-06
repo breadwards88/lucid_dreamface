@@ -4,6 +4,7 @@ import './DeleteDialog.css';
 
 const DeleteDialog = (prop) => {
     const [result, setResult] = useState("");
+    const [isDeleted, setIsDeleted] = useState(false);
 
     const deleteDream = async() => {
         setResult("Attempting Deletion...");
@@ -13,8 +14,12 @@ const DeleteDialog = (prop) => {
 
         if (response.status ===200){
             setResult("Dream Deleted Successfully");
-            prop.closeDialog();
+            setIsDeleted(true);
             prop.hideDream();
+        } else {
+            const errorDetails = await response.text();
+            console.error("Dream deletion failed:", response.status, errorDetails);
+            setResult(`Error deleting dream (${response.status})`);
         }
     };
 
@@ -22,8 +27,14 @@ const DeleteDialog = (prop) => {
         <>
             <h3>Are you sure you want to delete the ({prop.title}) dream?</h3>
             <section id="delete-buttons">
-                <button className="delete-btny" onClick={deleteDream}>Yes</button>
-                <button className="delete-btnn" onClick={prop.closeDialog}>No</button>
+                {isDeleted ? (
+                    <button className="delete-btnn" onClick={prop.closeDialog}>Close</button>
+                ) : (
+                    <>
+                        <button className="delete-btny" onClick={deleteDream}>Yes</button>
+                        <button className="delete-btnn" onClick={prop.closeDialog}>No</button>
+                    </>
+                )}
             </section>
             <p id="status-message">{result}</p>
         </>
