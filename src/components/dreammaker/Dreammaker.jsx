@@ -12,7 +12,7 @@ const dreamOptions = [
     { value: 'Time Sensitive', label: 'Time Sensitive' }
 ];
 
-export default function ContactForm() {
+export default function ContactForm({onDreamAdded}) {
     const [result, setResult] = useState("");
     const [endDate, setEndDate] = useState(new Date());
     const [prevSrc, setPrevSrc] = useState("");
@@ -43,6 +43,7 @@ export default function ContactForm() {
             setResult(`Error sending Dream (${response.status})`);
             return;
         }
+        onDreamAdded();
         setResult("Dream Sent!");
     };
 

@@ -4,7 +4,7 @@ import axios from "axios";
 import {useState, useEffect} from "react";
 import{ API_BASE_URL } from "../../config";
 
-const Dreamlisting = () => {
+const Dreamlisting = ({refreshKey}) => {
     const [dreams, setDreams] = useState([]);
     const [pending, setPending] = useState(true);
 
@@ -16,7 +16,7 @@ const Dreamlisting = () => {
             setDreams(response.data);
         };
         loadDreams();
-    }, []);
+    }, [refreshKey]);
 
     return (
         <div id="section2">
