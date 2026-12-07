@@ -32,6 +32,7 @@ const DreamDialog = (prop) => {
                             title={prop.title}
                             type={prop.type}
                             description={prop.description}
+                            location={prop.location}
                             yes_count={prop.yes_count}
                             iframeSrc={prop.iframeSrc}
                             img_name={prop.img_name}
@@ -45,6 +46,7 @@ const DreamDialog = (prop) => {
                             title={prop.title}
                             type={prop.type}
                             description={prop.description}
+                            location={prop.location}
                             iframeSrc={prop.iframeSrc}
                             img_name={prop.img_name}
                             _id={prop._id}

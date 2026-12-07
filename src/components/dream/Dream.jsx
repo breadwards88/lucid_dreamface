@@ -10,13 +10,17 @@ const Dream = (prop) => {
 
 
     const imageName = dream.img_name ?? dream.src ?? prop.img_name ?? prop.src;
+    const location = dream.location ?? prop.location;
     const isMap = imageName?.includes("google.com/maps/embed");
     const imageSrc = imageName
         ? imageName.startsWith("http")
             ? imageName
             : `${API_BASE_URL}/${imageName.replace(/^\/?public\/?/, "").replace(/^\/+/, "")}`
         : null;
-    const iframeSrc = prop.iframeSrc || (isMap ? imageName : null);
+    const locationMapSrc = location
+        ? `https://maps.google.com/maps?q=${encodeURIComponent(location)}&output=embed`
+        : null;
+    const iframeSrc = prop.iframeSrc || locationMapSrc || (isMap ? imageName : null);
 
     const showDetails = () => {
         setShowDialog(true);
@@ -56,6 +60,7 @@ const Dream = (prop) => {
                     title={prop.title}
                     type={prop.type}
                     description={prop.description}
+                    location={dream.location}
                     yes_count={dream.yes_count}
                     img_name={imageSrc}
                     iframeSrc={iframeSrc}

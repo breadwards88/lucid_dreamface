@@ -75,6 +75,19 @@ export default function ContactForm({onDreamAdded}) {
                             isSearchable={true}
                         />
 
+                        {selectedDreamType?.value === "Destination" && (
+                            <div>
+                                <label htmlFor="location" className="dmaker-header">Destination Location:</label>
+                                <input
+                                    type="text"
+                                    id="location"
+                                    name="location"
+                                    placeholder="Enter a place or address"
+                                    required
+                                />
+                            </div>
+                        )}
+
                         {selectedDreamType?.value === "Time Sensitive" && (
                             <div>
                                 <label htmlFor="end-date" className="dmaker-header">Select an End Date:</label>

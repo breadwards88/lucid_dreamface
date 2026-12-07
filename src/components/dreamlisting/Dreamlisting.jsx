@@ -43,6 +43,7 @@ const Dreamlisting = ({refreshKey}) => {
                             _id={dream._id}
                             title={dream.title}
                             type={dream.type}
+                            location={dream.location}
                             img_name={dream.img_name}
                             description={dream.description}
                             yes_count={dream.yes_count}

@@ -72,6 +72,20 @@ const EditDailog = (prop) => {
                             isSearchable={true}
                         />
 
+                        {selectedDreamType?.value === "Destination" && (
+                            <div>
+                                <label htmlFor="location" className="edit-headers">Destination Location:</label>
+                                <input
+                                    type="text"
+                                    id="location"
+                                    name="location"
+                                    defaultValue={prop.location || ""}
+                                    placeholder="Enter a place or address"
+                                    required
+                                />
+                            </div>
+                        )}
+
                         {selectedDreamType?.value === "Time Sensitive" && (
                             <div>
                                 <label htmlFor="end-date">Select an End Date:</label>
