@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/lucid_dreamface/static/css/main.62bd5bcd.css",
-    "main.js": "/lucid_dreamface/static/js/main.79de014d.js",
+    "main.css": "/lucid_dreamface/static/css/main.f549e090.css",
+    "main.js": "/lucid_dreamface/static/js/main.4914cd13.js",
     "static/media/sleeping.png": "/lucid_dreamface/static/media/sleeping.802538e6126f2d37bf11.png",
     "index.html": "/lucid_dreamface/index.html",
-    "main.62bd5bcd.css.map": "/lucid_dreamface/static/css/main.62bd5bcd.css.map",
-    "main.79de014d.js.map": "/lucid_dreamface/static/js/main.79de014d.js.map"
+    "main.f549e090.css.map": "/lucid_dreamface/static/css/main.f549e090.css.map",
+    "main.4914cd13.js.map": "/lucid_dreamface/static/js/main.4914cd13.js.map"
   },
   "entrypoints": [
-    "static/css/main.62bd5bcd.css",
-    "static/js/main.79de014d.js"
+    "static/css/main.f549e090.css",
+    "static/js/main.4914cd13.js"
   ]
 }
