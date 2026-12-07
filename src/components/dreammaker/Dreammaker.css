@@ -3,6 +3,11 @@
     justify-content: center;
     align-items: center;
 }
+#section4 form {
+    width: min(24rem, calc(100% - 40px));
+    box-sizing: border-box;
+    margin: 20px auto;
+}
 .desc-dreammake{
     text-align:center;
     margin: 0;
