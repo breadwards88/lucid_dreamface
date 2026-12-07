@@ -43,9 +43,10 @@ const EditDailog = (prop) => {
         });
 
         if (response.status === 200) {
+            const updatedDream = await response.json();
             setResult("Dream changed successfully!");
+            prop.updateDream(updatedDream);
             prop.closeDialog();
-            prop.updateDream(await response.json());
         } else {
             setResult("Error changing dream.");
         }

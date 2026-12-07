@@ -57,9 +57,9 @@ const Dream = (prop) => {
             {showDialog &&
                 <DreamDialog
                     _id={prop._id}
-                    title={prop.title}
-                    type={prop.type}
-                    description={prop.description}
+                    title={dream.title}
+                    type={dream.type}
+                    description={dream.description}
                     location={dream.location}
                     yes_count={dream.yes_count}
                     img_name={imageSrc}
