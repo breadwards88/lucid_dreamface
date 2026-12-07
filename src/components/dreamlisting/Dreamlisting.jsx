@@ -8,6 +8,17 @@ const Dreamlisting = ({refreshKey}) => {
     const [dreams, setDreams] = useState([]);
     const [pending, setPending] = useState(true);
 
+    const updateDream = (updatedDream) => {
+        setDreams((currentDreams) =>
+            currentDreams
+                .map((dream) => dream._id === updatedDream._id ? updatedDream : dream)
+                .sort((a, b) => {
+                    const countDifference = (b.yes_count || 0) - (a.yes_count || 0);
+                    return countDifference || String(a._id).localeCompare(String(b._id));
+                })
+        );
+    };
+
     //post pageload
     useEffect(() => {
         const loadDreams = async () => {
@@ -28,11 +39,14 @@ const Dreamlisting = ({refreshKey}) => {
                     {pending && <p>Loading...</p>}
                     {dreams.map((dream) => (
                         <Dream
-                        _id={dream._id}
-                        title={dream.title}
-                        type={dream.type}
-                        img_name={dream.img_name}
-                        description={dream.description}
+                            key={dream._id}
+                            _id={dream._id}
+                            title={dream.title}
+                            type={dream.type}
+                            img_name={dream.img_name}
+                            description={dream.description}
+                            yes_count={dream.yes_count}
+                            onDreamUpdated={updateDream}
                         />
                     ))}
                 </div>

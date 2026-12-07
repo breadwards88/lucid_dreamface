@@ -25,8 +25,9 @@ const Dream = (prop) => {
         e?.stopPropagation();
         setShowDialog(false);
     };
-    const updateDream = (dream) => {
-        setDream(dream);
+    const updateDream = (updatedDream) => {
+        setDream(updatedDream);
+        prop.onDreamUpdated(updatedDream);
     };
     const hideDream = () => {
         setShowDream(false);
@@ -55,6 +56,7 @@ const Dream = (prop) => {
                     title={prop.title}
                     type={prop.type}
                     description={prop.description}
+                    yes_count={dream.yes_count}
                     img_name={imageSrc}
                     iframeSrc={iframeSrc}
                     updateDream={updateDream}
