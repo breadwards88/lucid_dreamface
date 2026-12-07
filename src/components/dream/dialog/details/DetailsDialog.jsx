@@ -48,7 +48,7 @@ const DetailsDialog = (prop) => {
             <h4>Description:</h4>
             <p>{prop.description}</p>
             <h4>Do you share this dream?</h4>
-            <button type="button" onClick={shareDream} disabled={sharing}>
+            <button className="formbtn" type="button" onClick={shareDream} disabled={sharing}>
                 Yes
             </button>
             <p>Yes count: {prop.yes_count || 0}</p>
