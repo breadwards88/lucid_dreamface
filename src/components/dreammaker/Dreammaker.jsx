@@ -4,6 +4,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';
 import './Dreammaker.css';
 import { API_BASE_URL } from '../../config';
+import { addEndDateSentence } from '../dream/dialog/scripts/dreamDescription';
 
 const dreamOptions = [
     { value: 'Short-term', label: 'Short-term' },
@@ -28,13 +29,11 @@ export default function ContactForm({onDreamAdded}) {
             return;
         }
         formData.set("type", selectedDreamType.value);
+        const description = String(formData.get("description") || "");
         if (selectedDreamType?.value === "Time Sensitive") {
-            const description = formData.get("description");
-            formData.set(
-                "description",
-                `${description}\nTo be completed by ${endDate.toLocaleDateString("en-US")}`
-            );
+            formData.set("description", addEndDateSentence(description, endDate));
         }
+        formData.delete("endDate");
 
         const response = await fetch(`${API_BASE_URL}/api/dreams`, { method: "POST", body: formData });
         if (!response.ok) {

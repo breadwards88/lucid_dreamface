@@ -3,6 +3,11 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';
 import { API_BASE_URL } from "../../../../config";
+import {
+    addEndDateSentence,
+    getEndDateFromDescription,
+    removeEndDateSentence
+} from "../scripts/dreamDescription";
 import './EditDialog.css';
 
 const EditDailog = (prop) => {
@@ -19,7 +24,7 @@ const EditDailog = (prop) => {
     const [selectedDreamType, setSelectedDreamType] = useState(
         () => dreamOptions.find(option => option.value === prop.type) || null
     );
-    const [endDate, setEndDate] = useState(new Date());
+    const [endDate, setEndDate] = useState(() => getEndDateFromDescription(prop.description));
 
     const uploadImage = (e) => {
         setPrevSrc(URL.createObjectURL(e.target.files[0]));
@@ -36,6 +41,14 @@ const EditDailog = (prop) => {
             return;
         }
         formData.set("type", selectedDreamType.value);
+        const description = removeEndDateSentence(String(formData.get("description") || ""));
+        formData.set(
+            "description",
+            selectedDreamType.value === "Time Sensitive"
+                ? addEndDateSentence(description, endDate)
+                : description
+        );
+        formData.delete("endDate");
 
         const response = await fetch(`${API_BASE_URL}/api/dreams/${prop._id}`, {
             method: "PUT",
